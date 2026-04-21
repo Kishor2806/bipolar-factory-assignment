@@ -1,0 +1,129 @@
+.case-studies-section {
+  position: relative;
+  height: 300vh; /* creates scroll depth for sticky section */
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.cs-header {
+  margin-bottom: 4rem;
+  margin-top: -10vh;
+}
+
+.cs-carousel-track {
+  display: flex;
+  gap: 3rem;
+  padding: 0 2rem;
+  /* width will effectively be dynamic based on framer-motion x transform */
+  width: max-content;
+}
+
+.cs-card {
+  width: 85vw;
+  max-width: 600px;
+  height: 50vh;
+  min-height: 400px;
+  position: relative;
+  border-radius: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .cs-card {
+    width: 60vw;
+  }
+}
+
+.cs-image-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cs-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.group:hover .cs-image {
+  transform: scale(1.05);
+}
+
+.cs-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 14, 16, 0.95) 0%, rgba(14, 14, 16, 0.4) 60%, transparent);
+}
+
+.cs-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2.5rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cs-tag {
+  align-self: flex-start;
+  padding: 0.35rem 1rem;
+  background: rgba(207, 150, 255, 0.15);
+  border: 1px solid rgba(207, 150, 255, 0.3);
+  color: var(--color-primary);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cs-title {
+  font-size: 2rem;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.cs-desc {
+  line-height: 1.6;
+  max-width: 90%;
+  margin: 0 0 0.5rem 0;
+}
+
+.cs-read-more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.cs-read-more:hover {
+  color: var(--color-primary);
+}
+
+.cs-read-more span {
+  transition: transform 0.3s ease;
+}
+
+.cs-read-more:hover span {
+  transform: translateX(6px);
+}

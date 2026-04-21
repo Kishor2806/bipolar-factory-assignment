@@ -1,0 +1,136 @@
+.capabilities-section {
+  padding: 8rem 0;
+  background: rgba(19, 19, 22, 0.3);
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  font-family: var(--font-headline);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cap-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.cap-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.icon-text {
+  font-size: 1.5rem;
+}
+
+.bg-primary { background: rgba(207, 150, 255, 0.1); color: var(--color-primary); }
+.bg-secondary { background: rgba(111, 155, 255, 0.1); color: var(--color-secondary); }
+.bg-tertiary { background: rgba(0, 229, 238, 0.1); color: var(--color-tertiary); }
+.bg-primary-dim { background: rgba(165, 51, 255, 0.1); color: var(--color-primary-dim); }
+
+.cap-title {
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.cap-desc {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* Hover Effects */
+.cap-card:hover {
+  transform: translateY(-5px);
+}
+
+.cap-card.hover-glow-primary:hover {
+  border-color: rgba(207, 150, 255, 0.5);
+  box-shadow: 0 0 30px rgba(207, 150, 255, 0.15);
+}
+
+.cap-card.hover-glow-primary:hover .bg-primary {
+  background: var(--color-primary);
+  box-shadow: 0 0 20px rgba(207, 150, 255, 0.5);
+}
+
+.cap-card.hover-glow-secondary:hover {
+  border-color: rgba(111, 155, 255, 0.5);
+  box-shadow: 0 0 30px rgba(111, 155, 255, 0.15);
+}
+
+.cap-card.hover-glow-secondary:hover .bg-secondary {
+  background: var(--color-secondary);
+  box-shadow: 0 0 20px rgba(111, 155, 255, 0.5);
+}
+
+.cap-card.hover-glow-tertiary:hover {
+  border-color: rgba(0, 229, 238, 0.5);
+  box-shadow: 0 0 30px rgba(0, 229, 238, 0.15);
+}
+
+.cap-card.hover-glow-tertiary:hover .bg-tertiary {
+  background: var(--color-tertiary);
+  box-shadow: 0 0 20px rgba(0, 229, 238, 0.5);
+}
+
+.cap-card.hover-glow-primary-dim:hover {
+  border-color: rgba(165, 51, 255, 0.5);
+  box-shadow: 0 0 30px rgba(165, 51, 255, 0.15);
+}
+
+.cap-card.hover-glow-primary-dim:hover .bg-primary-dim {
+  background: var(--color-primary-dim);
+  box-shadow: 0 0 20px rgba(165, 51, 255, 0.5);
+}

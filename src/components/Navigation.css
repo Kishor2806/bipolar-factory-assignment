@@ -1,0 +1,133 @@
+.nav-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.nav-scrolled {
+  background: rgba(14, 14, 16, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  border-radius: 4px;
+  box-shadow: var(--neon-glow-primary);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px rgba(207, 150, 255, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(207, 150, 255, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(207, 150, 255, 0.4); }
+}
+
+.logo-text {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.05em;
+  color: var(--color-primary);
+  text-shadow: var(--text-glow-primary);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+}
+
+.nav-link {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: rgba(255, 251, 254, 0.6);
+  letter-spacing: -0.02em;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #fffbfe;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(207, 150, 255, 0.8);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dim));
+  color: #000;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.nav-cta:hover {
+  transform: scale(1.05);
+}
+
+.cta-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  box-shadow: var(--neon-glow-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-cta:hover .cta-glow {
+  opacity: 1;
+}
